@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Replace only the full RGB H precomputation loops. The R/RG bounds, candidate
+# traversal, pruning, tie order, selection and packing remain original scalar.
+string(REPLACE "#include \"image.h\"" "#include \"image.h\"\n#include \"metal_backend.h\"" portable_source "${portable_source}")
+foreach(metric_suffix "perceptual1000" "")
+  set(anchor "\tfor( colorRGB444_packed = 0; colorRGB444_packed<16*16*16; colorRGB444_packed++)\n\t{\n\t\tcolorsRGB444[0][0] = (colorRGB444_packed >> 8) & 0xf;\n\t\tcolorsRGB444[0][1] = (colorRGB444_packed >> 4) & 0xf;\n\t\tcolorsRGB444[0][2] = (colorRGB444_packed) & 0xf;\n\n\t\tprecalcError58H${metric_suffix}(block, colorsRGB444, colorRGB444_packed, precalc_err);\n\t}")
+  string(FIND "${portable_source}" "${anchor}" location)
+  if(location EQUAL -1 AND metric_suffix STREQUAL "")
+    string(REPLACE "\n\n\t\tprecalcError58H" "\n\t\tprecalcError58H" anchor "${anchor}")
+    string(FIND "${portable_source}" "${anchor}" location)
+  endif()
+  if(location EQUAL -1)
+    message(FATAL_ERROR "Pinned H ${metric_suffix} table loop was not found")
+  endif()
+  if(metric_suffix STREQUAL "perceptual1000")
+    set(weighted true)
+  else()
+    set(weighted false)
+  endif()
+  set(replacement "\tif (!etcpack_metal_h_table(img,width,height,startx,starty,${weighted},precalc_err)) {\n${anchor}\n\t}")
+  string(REPLACE "${anchor}" "${replacement}" portable_source "${portable_source}")
+endforeach()

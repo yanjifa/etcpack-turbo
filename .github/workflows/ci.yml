@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+name: macOS arm64
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Apple Silicon runner
+        run: test "$(uname -m)" = arm64
+      - name: Install public dependencies
+        run: brew install cmake imagemagick python
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DETCPACK_TEST_METAL=OFF
+      - name: Build
+        run: cmake --build build -j 3
+      - name: Test without a reference binary
+        run: ctest --test-dir build --output-on-failure

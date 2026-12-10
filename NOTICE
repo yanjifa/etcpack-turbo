@@ -1,0 +1,18 @@
+etcpack-turbo
+Copyright 2026 The etcpack-turbo Authors
+
+The original code in this project is licensed under the Apache License,
+Version 2.0. See LICENSE and SPDX identifiers in the source files.
+
+Ericsson ETCPACK is fetched at build time from the pinned public upstream
+revision recorded in core/vendor/ericsson/provenance.json. It is governed by
+Ericsson's own Software License Agreement, not Apache-2.0. No Ericsson source
+files are distributed in this source repository. The build directory contains
+Ericsson sources and generated adaptations. Binaries built from this project
+include Ericsson code and remain subject to that agreement. The verified
+upstream licence.txt is installed and included by tools/package.py as
+licenses/Ericsson-SLA.txt. Review that agreement before redistributing binaries
+or build directories; it restricts source redistribution.
+
+ImageMagick is a runtime dependency. It is not bundled with this project or
+its binary package, and retains its own license.

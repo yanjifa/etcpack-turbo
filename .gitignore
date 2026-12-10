@@ -1,0 +1,32 @@
+# Out-of-source CMake builds and generated/downloaded vendor files
+/build*/
+/core/build*/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+Testing/
+cmake_install.cmake
+compile_commands.json
+/ericsson-source/
+/portable-source/
+# Installation and binary packages
+/install/
+/dist/
+*.o
+*.a
+*.dylib
+*.dSYM/
+# Local benchmark/test artifacts
+/.work/
+*.log
+*.archive
+*.archive.identity
+*.archive.lock
+# Python and editor state
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.idea/
+.vscode/

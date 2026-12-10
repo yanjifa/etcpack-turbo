@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/Ericsson/ETCPACK",
+  "commit": "14a64d9d19318fb9f81ce339b7103ffa0f1781d7",
+  "upstream_reported_version": "2.74",
+  "files": {
+    "etcdec.cxx": {
+      "upstream_path": "source/etcdec.cxx",
+      "sha256": "54f11eabcbd9d9fe6508e9b5bccac621fb6d43d7f1fab9db53dfa54748cfbb55"
+    },
+    "etcpack.cxx": {
+      "upstream_path": "source/etcpack.cxx",
+      "sha256": "5b785a2e398a96344a345e43c537400d0c12f180200a36932017ecbffbd460df"
+    },
+    "image.cxx": {
+      "upstream_path": "source/image.cxx",
+      "sha256": "055dca9a69ea3b18e7b6b16c92bd6748d3497b60f345f56534fcdf0297cb8664"
+    },
+    "image.h": {
+      "upstream_path": "source/image.h",
+      "sha256": "330f54b36a2b8ff7d5d02eafe37b36d0196c5b60bdac15e32ddeae7414aea9a9"
+    },
+    "licence.txt": {
+      "upstream_path": "licence.txt",
+      "sha256": "bb456261fbe2e9446e1687d8bb8e88d788c9c1427f6d055e3129ef41a8d29705"
+    }
+  }
+}
