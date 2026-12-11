@@ -30,14 +30,16 @@ alpha、优化的 ETC1 差分搜索、进程内流水线、LTO 和多进程 CPU 
 
 ## 下载
 
-每个 [GitHub Release](https://github.com/yanjifa/etcpack-turbo/releases) 都附带预编译的
-arm64 安装包（macOS 13+）；每次 CI 运行也会把安装包作为 workflow artifact 上传。
+预编译的 arm64 安装包（macOS 13+）在 [Releases 页面](https://github.com/yanjifa/etcpack-turbo/releases)：
+
+- **Nightly**：每次推送到 `main` 都会自动构建、测试并更新：
+  [etcpack-turbo-macos-arm64.tar.gz](https://github.com/yanjifa/etcpack-turbo/releases/download/nightly/etcpack-turbo-macos-arm64.tar.gz)
+- **正式版本**：推送 `v*` 标签时自动发布。
+
 解压后直接使用 `bin/etcpack`；读取 PNG/JPEG 仍需 `PATH` 中有 ImageMagick。可用
 `shasum -a 256 -c SHA256SUMS` 校验下载文件。安装包包含 Ericsson ETCPACK 代码，适用
-Ericsson 的许可协议（见包内 `licenses/`）。
-
-维护者推送版本标签即可发布，例如 `git tag v0.1.0 && git push origin v0.1.0`；
-Release workflow 会自动构建、测试、打包并发布。
+Ericsson 的许可协议（见包内 `licenses/`）。维护者发布版本：
+`git tag v0.1.0 && git push origin v0.1.0`。
 
 ## 依赖
 
