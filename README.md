@@ -32,6 +32,19 @@ including external astcenc/cwebp: **~124 s**. GPU `auto` added only **~3%** in
 that pipeline. Results vary by workload and machine. See
 [benchmarks and reproduction](docs/BENCHMARKS.md).
 
+## Download
+
+Prebuilt arm64 packages (macOS 13+) are attached to each
+[GitHub Release](https://github.com/yanjifa/etcpack-turbo/releases). Every CI
+run also uploads a package as a workflow artifact. Extract the archive and use
+`bin/etcpack`; ImageMagick must still be on `PATH` for PNG/JPEG input. Check the
+download with `shasum -a 256 -c SHA256SUMS`. Packages include Ericsson ETCPACK
+code under Ericsson's license (see `licenses/`).
+
+Maintainers publish a release by pushing a version tag, for example
+`git tag v0.1.0 && git push origin v0.1.0`; the Release workflow builds, tests,
+packages and publishes it.
+
 ## Requirements
 
 - macOS 13+ on Apple Silicon (arm64); native execution needs no Rosetta.

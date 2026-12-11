@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def digest(data): return hashlib.sha256(data).hexdigest()
 
-def package(build,destination):
+def package(build,destination,version=None):
     members = {}
     for name in ('etcpack','etcpack-core'):
         path = build/'bin'/name
@@ -39,7 +39,7 @@ def package(build,destination):
     members['licenses/Ericsson-SLA.txt'] = (licence,0o644)
     members['SHA256SUMS'] = (''.join(f'{digest(data)}  {name}\n' for name,(data,_) in sorted(members.items())).encode(),0o644)
     epoch = int(os.environ.get('SOURCE_DATE_EPOCH','0'))
-    prefix = 'etcpack-turbo-macos-arm64'
+    prefix = f'etcpack-turbo-{version}-macos-arm64' if version else 'etcpack-turbo-macos-arm64'
     destination.mkdir(parents=True,exist_ok=True)
     archive = destination/(prefix+'.tar.gz')
     with archive.open('wb') as raw, gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as zipped, tarfile.open(fileobj=zipped,mode='w') as tar:
@@ -57,5 +57,6 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build',type=Path,default=ROOT/'build')
     parser.add_argument('--output',type=Path,default=ROOT/'dist')
+    parser.add_argument('--version',help='embed a version label (e.g. v0.1.0) in the archive name')
     args=parser.parse_args()
-    package(args.build.resolve(),args.output.resolve())
+    package(args.build.resolve(),args.output.resolve(),args.version)

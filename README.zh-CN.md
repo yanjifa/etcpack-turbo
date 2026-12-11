@@ -28,6 +28,17 @@ alpha、优化的 ETC1 差分搜索、进程内流水线、LTO 和多进程 CPU 
 包括外部 astcenc/cwebp 的完整流水线约 **124 s**，GPU `auto` 在该流水线中仅增加
 约 **3%** 的收益。速度因输入和机器而异。参见[性能与复现](docs/BENCHMARKS.md)。
 
+## 下载
+
+每个 [GitHub Release](https://github.com/yanjifa/etcpack-turbo/releases) 都附带预编译的
+arm64 安装包（macOS 13+）；每次 CI 运行也会把安装包作为 workflow artifact 上传。
+解压后直接使用 `bin/etcpack`；读取 PNG/JPEG 仍需 `PATH` 中有 ImageMagick。可用
+`shasum -a 256 -c SHA256SUMS` 校验下载文件。安装包包含 Ericsson ETCPACK 代码，适用
+Ericsson 的许可协议（见包内 `licenses/`）。
+
+维护者推送版本标签即可发布，例如 `git tag v0.1.0 && git push origin v0.1.0`；
+Release workflow 会自动构建、测试、打包并发布。
+
 ## 依赖
 
 - macOS 13+，Apple Silicon（arm64）；原生程序无需 Rosetta。
