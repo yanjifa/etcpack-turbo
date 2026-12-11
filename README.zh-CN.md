@@ -41,6 +41,15 @@ alpha、优化的 ETC1 差分搜索、进程内流水线、LTO 和多进程 CPU 
 Ericsson 的许可协议（见包内 `licenses/`）。维护者发布版本：
 `git tag v0.1.0 && git push origin v0.1.0`。
 
+二进制没有经过 Apple 公证。用浏览器下载时，macOS 可能拒绝运行 `etcpack`（提示"无法验证
+开发者"）。校验 `SHA256SUMS` 无误后，解除下载隔离标记即可：
+
+```sh
+xattr -dr com.apple.quarantine etcpack-turbo-macos-arm64
+```
+
+用 `curl` 或 `gh release download` 下载的文件不会被标记，无需此步骤。
+
 ## 依赖
 
 - macOS 13+，Apple Silicon（arm64）；原生程序无需 Rosetta。

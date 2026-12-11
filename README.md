@@ -47,6 +47,16 @@ Packages include Ericsson ETCPACK code under Ericsson's license (see
 `licenses/`). Maintainers publish a version with
 `git tag v0.1.0 && git push origin v0.1.0`.
 
+The binaries are not notarized by Apple. If you downloaded the archive with a
+browser, macOS may refuse to run `etcpack` ("cannot be verified" / "unidentified
+developer"). After checking `SHA256SUMS`, remove the download quarantine flag:
+
+```sh
+xattr -dr com.apple.quarantine etcpack-turbo-macos-arm64
+```
+
+Downloads made with `curl` or `gh release download` are not quarantined.
+
 ## Requirements
 
 - macOS 13+ on Apple Silicon (arm64); native execution needs no Rosetta.
